@@ -1,16 +1,26 @@
 from src.replacement import fifo, lru, optimal, clock
 from src.visualize import draw_comparison
+from src.loader import load_reference_string
 
 def run_simulation():
-    # Classic textbook test string
-    pages = [7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2, 0, 1, 7, 0, 1]
-    
     print("\n--- Virtual Memory Simulator ---")
+    print("Available files: test1.csv, edge_case_belady.csv")
+    
+    # Ask for the filename
+    filename = input("Enter the filename (e.g., data/test1.csv): ")
+    
+    try:
+        pages = load_reference_string(filename)
+    except FileNotFoundError:
+        print("File not found! Make sure you typed it exactly like 'data/test1.csv'")
+        return
+
+    print(f"\nLoaded {len(pages)} references from {filename}")
     print(f"Reference String: {pages}")
     
-    # Ask the user for input
+    # Ask for frames
     try:
-        frames_input = input("Enter the number of frames (e.g., 3): ")
+        frames_input = input("\nEnter the number of frames (e.g., 3): ")
         frames = int(frames_input)
     except ValueError:
         print("Invalid input. Defaulting to 3 frames.")
