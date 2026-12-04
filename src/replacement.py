@@ -55,3 +55,30 @@ def optimal(pages, num_frames):
         history.append((p, list(frames), p not in frames))
         
     return {"algorithm": "Optimal", "faults": faults, "history": history}
+def clock(pages, num_frames):
+    frames = []
+    ref_bits = {}
+    hand = 0
+    faults = 0
+    history = []
+    
+    for p in pages:
+        if p not in frames:
+            faults += 1
+            if len(frames) < num_frames:
+                frames.append(p)
+                ref_bits[p] = 1
+            else:
+                while ref_bits[frames[hand]] == 1:
+                    ref_bits[frames[hand]] = 0
+                    hand = (hand + 1) % num_frames
+                evicted = frames[hand]
+                del ref_bits[evicted]
+                frames[hand] = p
+                ref_bits[p] = 1
+                hand = (hand + 1) % num_frames
+        else:
+            ref_bits[p] = 1
+        history.append((p, list(frames), p not in frames))
+        
+    return {"algorithm": "Clock", "faults": faults, "history": history}
