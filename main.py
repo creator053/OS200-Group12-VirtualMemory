@@ -1,3 +1,4 @@
+from src.visualize import draw_comparison
 from src.replacement import fifo, lru, optimal, clock
 
 # This is a classic test string from class textbooks
@@ -19,3 +20,5 @@ print(f"Optimal Faults:   {opt_result['faults']}")
 
 clock_result = clock(pages, frames)
 print(f"Clock Page Faults: {clock_result['faults']}")
+
+draw_comparison(pages, frames)
