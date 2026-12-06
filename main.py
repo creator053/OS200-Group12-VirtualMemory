@@ -1,9 +1,21 @@
 from src.replacement import fifo, lru, optimal, clock
 from src.visualize import draw_comparison
 from src.loader import load_reference_string
+from src.module3 import run_module3
 
 def run_simulation():
     print("\n--- Virtual Memory Simulator ---")
+    print("1. Run Module 2 (Page Replacement Algorithms)")
+    print("2. Run Module 3 (Belady's Anomaly & Frame Analysis)")
+    
+    choice = input("Select a module (1 or 2): ")
+    
+    if choice == '2':
+        run_module3()
+        return # Exit so it doesn't run module 2 afterwards
+        
+    # --- Original Module 2 code below ---
+    print("\n--- Module 2: Page Replacement ---")
     print("Available files: test1.csv, edge_case_belady.csv")
     
     # Ask for the filename
