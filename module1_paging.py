@@ -189,3 +189,22 @@ if __name__ == "__main__":
 
     # Show the chart on screen
     plt.show()
+
+        # --- PRINT COMPARISON TABLE ---
+    print("\n" + "="*55)
+    print(f"{'Test Case':<20} | {'Hits':<10} | {'Misses':<10} | {'Hit Rate':<10}")
+    print("-" * 55)
+    
+    for i in range(len(test_names)):
+        # Clean up the test name (remove the newline for the table)
+        clean_name = test_names[i].replace('\n', ' ')
+        
+        # Calculate hit rate for this specific test
+        total = all_hits[i] + all_misses[i]
+        if total > 0:
+            rate = (all_hits[i] / total) * 100
+        else:
+            rate = 0.0
+            
+        print(f"{clean_name:<20} | {all_hits[i]:<10} | {all_misses[i]:<10} | {rate:.1f}%")
+    print("="*55)
