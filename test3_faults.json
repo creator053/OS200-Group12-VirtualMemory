@@ -1,0 +1,8 @@
+{
+  "page_size": 32,
+  "tlb_size": 4,
+  "page_table_mappings": {
+    "1": 10
+  },
+  "virtual_addresses": [40, 80, 120, 50]
+}
