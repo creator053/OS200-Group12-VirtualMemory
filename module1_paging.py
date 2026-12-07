@@ -1,3 +1,4 @@
+# Module 1 Owner: Issah Daniel Wunimi Hamid
 import json  # Needed to read the JSON input files
 import matplotlib.pyplot as plt  # Needed for the visual chart
 

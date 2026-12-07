@@ -3,6 +3,7 @@
 ## Group Members & Modules
 *   **Caleb Arhinful Abeiku** - Module 3 (Belady's Anomaly & Frame Analysis)
 *   **Reginald Boadu** - Module 2 (Page Replacement), Shared Code, Visualisation.
+*   **Issah Daniel Wunimi** - Module 1 (Paging Address Translation with TLB)
 
 ## Features
 *   Implements FIFO, LRU, Optimal, and Clock page replacement algorithms (Module 2).
