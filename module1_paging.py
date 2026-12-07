@@ -1,4 +1,5 @@
 import json  # Needed to read the JSON input files
+import matplotlib.pyplot as plt  # Needed for the visual chart
 
 class TLB:
     def __init__(self, size):
@@ -69,7 +70,6 @@ def translate_address(virtual_address, page_size, tlb, page_table):
         else:
             print(f"[PAGE FAULT] VPN {vpn} is not in memory!")
             # Note: For Module 1, we just log the fault. 
-            # Module 2 (Page Replacement) would handle bringing it into memory here.
             page_table.page_faults += 1
             return None # Cannot translate if it's a fault
 
@@ -113,27 +113,39 @@ def run_simulation_from_file(filename):
     if total_accesses > 0:
         hit_rate = (my_tlb.hits / total_accesses) * 100
         print(f"TLB Hit Rate: {hit_rate:.2f}%")
+        
+    return my_tlb.hits, my_tlb.misses
 
 # --- Run the program ---
 if __name__ == "__main__":
+    test_names = []
+    all_hits = []
+    all_misses = []
+
+    # --- Run Test 1 ---
     print("=======================================")
     print("         RUNNING TEST 1 (BASIC)        ")
     print("=======================================")
-    run_simulation_from_file("test1_basic.json")
-    
+    hits, misses = run_simulation_from_file("test1_basic.json")
+    test_names.append("Test 1\n(Basic)")
+    all_hits.append(hits)
+    all_misses.append(misses)
+
+    # --- Run Test 2 ---
     print("\n\n=======================================")
     print("    RUNNING TEST 2 (TRICKY EDGE CASE)  ")
     print("=======================================")
-    run_simulation_from_file("test2_edge_case.json")
+    hits, misses = run_simulation_from_file("test2_edge_case.json")
+    test_names.append("Test 2\n(Edge Case)")
+    all_hits.append(hits)
+    all_misses.append(misses)
 
-    print("\n\n=======================================")
-    print("       RUNNING TEST 3 (FAULTS)         ")
-    print("=======================================")
+    # --- Run Test 3 ---
     print("\n\n=======================================")
     print("       RUNNING TEST 3 (FAULTS)         ")
     print("=======================================")
     
-    # FORCE write the correct JSON data to the file to fix the empty file issue
+    # Force write the correct JSON data to prevent empty file errors
     with open("test3_faults.json", "w") as f:
         f.write('''{
   "page_size": 32,
@@ -144,4 +156,36 @@ if __name__ == "__main__":
   "virtual_addresses": [40, 80, 120, 50]
 }''')
         
-    run_simulation_from_file("test3_faults.json")
+    hits, misses = run_simulation_from_file("test3_faults.json")
+    test_names.append("Test 3\n(Faults)")
+    all_hits.append(hits)
+    all_misses.append(misses)
+
+    # --- GENERATE THE CHART ---
+    print("\n\nGenerating visual chart...")
+    
+    fig, ax = plt.subplots(figsize=(8, 6))
+    
+    x = range(len(test_names))
+    width = 0.35
+
+    bar1 = ax.bar([i - width/2 for i in x], all_hits, width, label='TLB Hits', color='green')
+    bar2 = ax.bar([i + width/2 for i in x], all_misses, width, label='TLB Misses', color='red')
+
+    ax.set_ylabel('Number of Accesses')
+    ax.set_title('Module 1: TLB Hit vs Miss Comparison')
+    ax.set_xticks(x)
+    ax.set_xticklabels(test_names)
+    ax.legend()
+
+    ax.bar_label(bar1, padding=3)
+    ax.bar_label(bar2, padding=3)
+
+    fig.tight_layout()
+
+    # Save the image (for your report)
+    plt.savefig("tlb_comparison_chart.png")
+    print("Chart successfully saved as 'tlb_comparison_chart.png'")
+
+    # Show the chart on screen
+    plt.show()
