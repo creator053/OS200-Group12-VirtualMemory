@@ -14,15 +14,16 @@ def run_simulation():
     choice = input("\nEnter 1, 2, or 3 (Press ENTER for Module 2): ")
     
     if choice == '1':
-            import runpy
-            runpy.run_path("module1_paging.py", run_name="__main__")
-    return
+        import runpy
+        runpy.run_path("module1_paging.py", run_name="__main__")
+        return
         
     if choice == '3':
         module3.run_module3()
         return
 
     # --- Reginald's Module 2 code ---
+    # If they chose '2' (or just hit Enter), it runs this part
     print("\n--- Module 2: Page Replacement ---")
     print("Available files: test1.csv, test2.csv, edge_case_belady.csv")
     
