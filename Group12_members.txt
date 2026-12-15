@@ -2,16 +2,16 @@ Group 12 - Virtual Memory Simulator
 Option 3
 
 1. Name: Reginald Boadu
-   Index: [Your Index Number]
+   Index: 225CS02000197
    GitHub: creator053
    Module: Module 2 (Page Replacement) & Shared Visualizer
 
 2. Name: Issah Daniel Wunimi Hamid
-   Index: [Daniel's Index Number]
-   GitHub: [Daniel's GitHub Username]
+   Index: 225CS02000354
+   GitHub: danieldanielle3579-ship-it
    Module: Module 1 (Paging + TLB)
 
 3. Name: Caleb Arhinful Abeiku
-   Index: [Caleb's Index Number]
+   Index: 225IT02000289
    GitHub: dreams309-cloud
    Module: Module 3 (Belady's Anomaly)

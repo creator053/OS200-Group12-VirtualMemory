@@ -1,0 +1,3 @@
+Repository: https://github.com/creator053/OS200-Group12-VirtualMemory
+Commit Hash: fd3306d
+Video Link: Included as Group12_video.mp4

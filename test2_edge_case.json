@@ -1,6 +1,6 @@
 {
   "page_size": 16,
-  "tlb_size": 2,
+  "tlb_size": 3,
   "page_table_mappings": {
     "0": 5,
     "1": 8,
